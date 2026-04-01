@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <unordered_map>
-#include <deque>
+#include <list>
 #include <cstddef>
 
 // Provided by judge
@@ -64,7 +64,7 @@ public:
         c.offset = 0;
         c.live = 0;
         chunks_.push_back(c);
-
+        
         Chunk& cur = chunks_.back();
         int* p = cur.base + cur.offset;
         record(p, n, &cur);
@@ -118,7 +118,7 @@ private:
 
     void record(int* p, int n, Chunk* ch) { allocs_[p] = Alloc{ch, n}; }
 
-    std::deque<Chunk> chunks_;
+    std::list<Chunk> chunks_;
     std::unordered_map<int*, Alloc> allocs_;
     std::vector<Chunk*> free_list_;
 };
